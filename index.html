@@ -10,15 +10,16 @@
 
   <!-- WhatsApp / Open Graph Link Preview Tags -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://faseehurehman454-jpg.github.io/faseehandsimrawedding/" />
   <meta property="og:title" content="The Wedding Invitation — Faseeh &amp; Simra" />
   <meta property="og:description" content="Together with our families, we request the honour of your presence at the Nikkah ceremony of Faseeh &amp; Simra. Tap to open the invitation." />
-  <meta property="og:image" content="whatsapp-thumbnail.jpg" />
-  <meta property="og:image:width" content="750" />
-  <meta property="og:image:height" content="1000" />
+  <meta property="og:image" content="https://faseehurehman454-jpg.github.io/faseehandsimrawedding/whatsapp-thumbnail.jpg?v=3" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1440" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Wedding Invitation — Faseeh &amp; Simra" />
   <meta name="twitter:description" content="Tap to open the wedding invitation of Faseeh &amp; Simra." />
-  <meta name="twitter:image" content="whatsapp-thumbnail.jpg" />
+  <meta name="twitter:image" content="https://faseehurehman454-jpg.github.io/faseehandsimrawedding/whatsapp-thumbnail.jpg?v=3" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -1441,20 +1442,19 @@
         const endpoint = (GOOGLE_FORM_CONFIG.formResponseUrl || '').trim();
         if (endpoint) {
           try {
-            const body = new URLSearchParams();
-            body.append(
-              GOOGLE_FORM_CONFIG.fields.attendance,
-              selectedResponse === 'attending'
-                ? GOOGLE_FORM_CONFIG.attendanceValues.attending
-                : GOOGLE_FORM_CONFIG.attendanceValues.declining
-            );
-            body.append(GOOGLE_FORM_CONFIG.fields.name, name);
+            const attendanceVal = selectedResponse === 'attending'
+              ? GOOGLE_FORM_CONFIG.attendanceValues.attending
+              : GOOGLE_FORM_CONFIG.attendanceValues.declining;
+            const params = new URLSearchParams();
+            params.set('usp', 'pp_url');
+            params.set(GOOGLE_FORM_CONFIG.fields.attendance, attendanceVal);
+            params.set(GOOGLE_FORM_CONFIG.fields.name, name);
+            params.set('submit', 'Submit');
 
-            await fetch(endpoint, {
-              method: 'POST',
+            await fetch(`${endpoint}?${params.toString()}`, {
+              method: 'GET',
               mode: 'no-cors',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-              body: body.toString()
+              keepalive: true
             });
             sentToGoogle = true;
           } catch (_) {
